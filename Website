@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quni Alpaca | Medias de alpaca</title>
+  <meta name="description" content="Quni Alpaca: medias de alpaca en diferentes diseños, colores y composiciones. Felpa y lisas. Calidez natural y diseño con identidad." />
+  <style>
+    :root{
+      --bg:#fbfaf7;
+      --card:#ffffff;
+      --text:#1b1b1b;
+      --muted:#6b6b6b;
+      --line:#e9e3d8;
+      --accent:#8a5a3c; /* terracota elegante */
+      --accent2:#2f6f5e; /* verde andino */
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius:18px;
+      --radius2:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(251,250,247,.75);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    .nav-links{display:flex; gap:14px; flex-wrap:wrap}
+    .chip{
+      padding:9px 12px; border:1px solid var(--line); border-radius:999px;
+      color:var(--muted); font-weight:600; font-size:13px;
+      background:rgba(255,255,255,.5);
+    }
+    .chip:hover{border-color:#d7cbb8; color:var(--text)}
+    .hero{
+      padding:54px 0 28px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.3fr .9fr; gap:18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:26px;
+      box-shadow: var(--shadow);
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-weight:700; color:var(--accent2);
+      background: rgba(47,111,94,.08);
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(47,111,94,.18);
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px; line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:16px; line-height:1.6;
+      max-width:54ch;
+    }
+    .cta-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px;
+      border-radius:999px;
+      font-weight:800;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+    }
+    .btn.primary{
+      background: var(--accent);
+      color:#fff;
+      border-color: rgba(138,90,60,.2);
+    }
+    .btn.primary:hover{filter:brightness(.95)}
+    .btn:hover{border-color:#d7cbb8}
+    .hero-side{
+      display:grid; gap:12px;
+      grid-template-rows: 1fr 1fr;
+    }
+    .stat{
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+    .stat strong{font-size:18px}
+    .stat p{margin:8px 0 0; color:var(--muted); line-height:1.5}
+    .section{padding:26px 0}
+    .section h2{
+      margin:0 0 8px;
+      font-size:26px; letter-spacing:-.3px;
+    }
+    .section .lead{margin:0; color:var(--muted); line-height:1.6}
+
+    /* Filters */
+    .filters{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap:10px;
+    }
+    .field{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 12px;
+      display:flex; gap:8px; align-items:center;
+      box-shadow: 0 8px 22px rgba(0,0,0,.04);
+    }
+    .field input, .field select{
+      width:100%;
+      border:none; outline:none; background:transparent;
+      font-weight:700; color:var(--text);
+    }
+    .field label{font-size:12px; color:var(--muted); font-weight:800; white-space:nowrap}
+
+    /* Grid */
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      display:flex; flex-direction:column;
+      cursor:pointer;
+      transition: transform .12s ease;
+    }
+    .card:hover{transform: translateY(-2px)}
+    .thumb{
+      height:170px;
+      background: linear-gradient(135deg, rgba(138,90,60,.18), rgba(47,111,94,.16));
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+    .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+    .badge{
+      position:absolute; top:12px; left:12px;
+      background: rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:900;
+      color:var(--accent2);
+    }
+    .card-body{padding:14px}
+    .title{margin:0; font-size:16px; font-weight:900}
+    .meta{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.45}
+    .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+    .tag{
+      font-size:12px; font-weight:800; color:#3b3b3b;
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.04);
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .empty{
+      margin-top:14px;
+      background:#fff;
+      border:1px dashed #d9cfbf;
+      border-radius: var(--radius);
+      padding:16px;
+      color:var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0; background: rgba(0,0,0,.45);
+      display:none; align-items:center; justify-content:center;
+      padding:18px; z-index:999;
+    }
+    .modal{
+      width:min(920px, 100%);
+      background:#fff;
+      border-radius: 22px;
+      overflow:hidden;
+      box-shadow: 0 20px 70px rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .modal-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    .modal-img{
+      background: linear-gradient(135deg, rgba(138,90,60,.18), rgba(47,111,94,.16));
+      min-height:320px;
+    }
+    .modal-img img{width:100%; height:100%; object-fit:cover; display:block}
+    .modal-content{padding:18px}
+    .modal-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+    .close{
+      border:none; background: rgba(0,0,0,.06);
+      width:40px; height:40px;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:18px;
+      font-weight:900;
+    }
+    .close:hover{background: rgba(0,0,0,.10)}
+    .modal h3{margin:0; font-size:22px; letter-spacing:-.2px}
+    .modal p{margin:8px 0 0; color:var(--muted); line-height:1.6}
+    .kv{
+      margin-top:12px;
+      display:grid; gap:8px;
+    }
+    .row{
+      display:flex; gap:10px; justify-content:space-between;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(251,250,247,.65);
+      font-size:13px;
+    }
+    .row b{color:#2c2c2c}
+    .modal-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .note{margin-top:10px; font-size:12px; color:var(--muted)}
+    .benefits{
+      display:grid; grid-template-columns: repeat(4,1fr); gap:12px;
+      margin-top:14px;
+    }
+    .benefit{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.05);
+    }
+    .benefit b{display:block; margin-bottom:6px}
+    footer{
+      padding:24px 0 34px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr; }
+      .hero-side{grid-template-rows:auto; grid-template-columns: 1fr 1fr}
+      .filters{grid-template-columns:1fr 1fr; }
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .modal-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){
+      h1{font-size:34px}
+      .hero-side{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .filters{grid-template-columns:1fr}
+      .benefits{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand" aria-label="Quni Alpaca">
+          <div class="logo" aria-hidden="true"></div>
+          <span>Quni Alpaca</span>
+        </div>
+        <div class="nav-links">
+          <a class="chip" href="#coleccion">Colección</a>
+          <a class="chip" href="#alpaca">Por qué alpaca</a>
+          <a class="chip" href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="kicker">🧦 Medias de alpaca • Felpa y lisas</div>
+          <h1>Calidez natural, diseño con identidad.</h1>
+          <p class="sub">
+            Descubre nuestra colección de medias de alpaca en distintos colores, diseños y composiciones.
+            Hechas para el confort diario — suaves, duraderas y con estilo.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#coleccion">Ver colección</a>
+            <a class="btn" href="#contacto">Comprar por WhatsApp</a>
+          </div>
+          <p class="note">Tip: puedes usar los filtros para ver <b>Felpa</b> o <b>Lisas</b> y elegir colores/diseños.</p>
+        </div>
+
+        <div class="hero-side">
+          <div class="stat">
+            <strong>Variantes reales</strong>
+            <p>Felpa vs lisa, colores y diseños — pensado para mostrar tu catálogo tal cual lo vendes.</p>
+          </div>
+          <div class="stat">
+            <strong>Listo para crecer</strong>
+            <p>Hoy catálogo. Mañana e-commerce (Shopify) sin rehacer la marca.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="coleccion">
+      <div class="container">
+        <h2>Colección</h2>
+        <p class="lead">Filtra por tipo, color o diseño. Haz click en un producto para ver detalles.</p>
+
+        <div class="filters" aria-label="Filtros del catálogo">
+          <div class="field">
+            <label for="q">🔎</label>
+            <input id="q" type="search" placeholder="Buscar: 'rayas', 'navidad', 'negro', 'felpa'..." />
+          </div>
+
+          <div class="field">
+            <label for="tipo">Tipo</label>
+            <select id="tipo">
+              <option value="">Todos</option>
+              <option value="Felpa">Felpa</option>
+              <option value="Lisas">Lisas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="color">Color</label>
+            <select id="color">
+              <option value="">Todos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="diseno">Diseño</label>
+            <select id="diseno">
+              <option value="">Todos</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grid" class="grid" aria-live="polite"></div>
+        <div id="empty" class="empty" style="display:none;">
+          No encontramos productos con esos filtros. Prueba quitando un filtro o cambiando la búsqueda.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="alpaca">
+      <div class="container">
+        <h2>¿Por qué alpaca?</h2>
+        <p class="lead">La fibra de alpaca es naturalmente cálida, suave y cómoda. Ideal para medias que se sienten bien todo el día.</p>
+
+        <div class="benefits">
+          <div class="benefit"><b>Termorregulación</b><span>Calidez cuando hace frío y confort en interior.</span></div>
+          <div class="benefit"><b>Suavidad</b><span>Textura agradable al contacto, ideal para uso diario.</span></div>
+          <div class="benefit"><b>Durabilidad</b><span>Buen desempeño con cuidado adecuado.</span></div>
+          <div class="benefit"><b>Estilo</b><span>Colores y diseños que elevan tu outfit.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <h2>Contacto</h2>
+        <p class="lead">¿Quieres comprar o pedir catálogo completo? Escríbenos.</p>
+        <div class="cta-row" style="margin-top:14px;">
+          <!-- Cambia el número y el mensaje -->
+          <a class="btn primary" id="waBtn" href="#" target="_blank" rel="noopener">📲 WhatsApp</a>
+          <!-- Cambia el link de Instagram -->
+          <a class="btn" href="https://instagram.com/" target="_blank" rel="noopener">📷 Instagram</a>
+          <a class="btn" href="mailto:ventas@qunialpaca.com">✉️ Email</a>
+        </div>
+        <p class="note">Si vas a vender por mayor, puedo agregar una sección “Mayoristas” con formulario y PDF descargable.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Quni Alpaca. Hecho con cariño desde Perú 🦙
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+    <div class="modal">
+      <div class="modal-grid">
+        <div class="modal-img" id="modalImg"></div>
+        <div class="modal-content">
+          <div class="modal-top">
+            <div>
+              <h3 id="modalTitle"></h3>
+              <p id="modalDesc"></p>
+            </div>
+            <button class="close" id="closeBtn" aria-label="Cerrar">✕</button>
+          </div>
+
+          <div class="kv" id="modalKv"></div>
+
+          <div class="modal-actions">
+            <a class="btn primary" id="modalWA" href="#" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+            <button class="btn" id="copyBtn">Copiar nombre</button>
+          </div>
+          <p class="note">Los precios pueden variar por composición, diseño y volumen. Pregunta por disponibilidad.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========= 1) CONFIGURA AQUÍ TUS DATOS =========
+
+    // Cambia a tu número (formato internacional sin + ni espacios). Ej Perú: 51999999999
+    const WHATSAPP_NUMBER = "51999999999";
+
+    // Catálogo (puedes reemplazar todo esto con tus productos reales)
+    // image: pon URL (de Instagram, Drive público, o carpeta /images). Si no hay, queda gradiente.
+    const PRODUCTS = [
+      {
+        id: "QA-001",
+        name: "Media Alpaca Felpa Andina - Terracota",
+        type: "Felpa",
+        color: "Terracota",
+        design: "Andino",
+        composition: "Alpaca 60% • Nylon 30% • Elastano 10%",
+        sizes: ["34-38", "39-43"],
+        description: "Felpa extra suave para máximo abrigo. Diseño inspirado en patrones andinos.",
+        image: ""
+      },
+      {
+        id: "QA-002",
+        name: "Media Alpaca Lisa Clásica - Negro",
+        type: "Lisas",
+        color: "Negro",
+        design: "Clásico",
+        composition: "Alpaca 50% • Nylon 40% • Elastano 10%",
+        sizes: ["34-38", "39-43"],
+        description: "Minimal y elegante. Perfecta para diario y oficina.",
+        image: ""
+      },
+      {
+        id: "QA-003",
+        name: "Media Alpaca Felpa Rayas - Crema & Verde",
+        type: "Felpa",
+        color: "Crema",
+        design: "Rayas",
+        composition: "Alpaca 55% • Nylon 35% • Elastano 10%",
+        sizes: ["34-38", "39-43"],
+        description: "Rayas suaves con look natural. Calidez con estilo.",
+        image: ""
+      },
+      {
+        id: "QA-004",
+        name: "Media Alpaca Lisa Diseño Festivo - Rojo",
+        type: "Lisas",
+        color: "Rojo",
+        design: "Festivo",
+        composition: "Alpaca 45% • Nylon 45% • Elastano 10%",
+        sizes: ["34-38", "39-43"],
+        description: "Diseño alegre en tejido liso. Ideal para regalo.",
+        image: ""
+      }
+    ];
+
+    // ========= 2) LÓGICA DE LA WEB =========
+    const $ = (s) => document.querySelector(s);
+    const grid = $("#grid");
+    const empty = $("#empty");
+    const q = $("#q");
+    const tipo = $("#tipo");
+    const color = $("#color");
+    const diseno = $("#diseno");
+
+    const backdrop = $("#backdrop");
+    const closeBtn = $("#closeBtn");
+    const modalTitle = $("#modalTitle");
+    const modalDesc = $("#modalDesc");
+    const modalKv = $("#modalKv");
+    const modalImg = $("#modalImg");
+    const modalWA = $("#modalWA");
+    const copyBtn = $("#copyBtn");
+
+    $("#year").textContent = new Date().getFullYear();
+
+    function waLink(productName){
+      const msg = encodeURIComponent(`Hola! Estoy interesado/a en: ${productName}. ¿Disponibilidad, tallas y precio?`);
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    }
+    $("#waBtn").href = waLink("Catálogo Quni Alpaca");
+
+    function unique(values){
+      return Array.from(new Set(values)).sort((a,b)=>a.localeCompare(b));
+    }
+    function fillSelect(selectEl, values){
+      const current = selectEl.value;
+      // clear all except first option
+      selectEl.querySelectorAll("option:not(:first-child)").forEach(o=>o.remove());
+      values.forEach(v=>{
+        const opt=document.createElement("option");
+        opt.value=v; opt.textContent=v;
+        selectEl.appendChild(opt);
+      });
+      // keep selection if still valid
+      if (values.includes(current)) selectEl.value=current;
+    }
+
+    function render(list){
+      grid.innerHTML = "";
+      if (!list.length){
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      list.forEach(p=>{
+        const card = document.createElement("div");
+        card.className = "card";
+        card.tabIndex = 0;
+        card.setAttribute("role","button");
+        card.setAttribute("aria-label", `Ver ${p.name}`);
+
+        const thumb = document.createElement("div");
+        thumb.className = "thumb";
+
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.textContent = p.type;
+
+        thumb.appendChild(badge);
+
+        if (p.image){
+          const img = document.createElement("img");
+          img.alt = p.name;
+          img.src = p.image;
+          thumb.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.style.padding = "0 16px";
+          ph.style.textAlign = "center";
+          ph.style.color = "rgba(27,27,27,.75)";
+          ph.style.fontWeight = "900";
+          ph.style.lineHeight = "1.3";
+          ph.textContent = "Foto del producto";
+          thumb.appendChild(ph);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const title = document.createElement("p");
+        title.className = "title";
+        title.textContent = p.name;
+
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = `${p.color} • ${p.design} • ${p.composition}`;
+
+        const tags = document.createElement("div");
+        tags.className = "tags";
+        [p.color, p.design].forEach(t=>{
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = t;
+          tags.appendChild(tag);
+        });
+
+        body.appendChild(title);
+        body.appendChild(meta);
+        body.appendChild(tags);
+
+        card.appendChild(thumb);
+        card.appendChild(body);
+
+        card.addEventListener("click", ()=>openModal(p));
+        card.addEventListener("keypress", (e)=>{
+          if (e.key === "Enter" || e.key === " ") openModal(p);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(p){
+      modalTitle.textContent = p.name;
+      modalDesc.textContent = p.description || "";
+
+      modalImg.innerHTML = "";
+      if (p.image){
+        const img = document.createElement("img");
+        img.alt = p.name;
+        img.src = p.image;
+        modalImg.appendChild(img);
+      }
+
+      modalKv.innerHTML = "";
+      const rows = [
+        ["Tipo", p.type],
+        ["Color", p.color],
+        ["Diseño", p.design],
+        ["Composición", p.composition],
+        ["Tallas", (p.sizes || []).join(" • ")],
+        ["Código", p.id]
+      ];
+      rows.forEach(([k,v])=>{
+        const r = document.createElement("div");
+        r.className = "row";
+        r.innerHTML = `<b>${k}</b><span>${v || "-"}</span>`;
+        modalKv.appendChild(r);
+      });
+
+      modalWA.href = waLink(p.name);
+      copyBtn.onclick = async ()=>{
+        try{
+          await navigator.clipboard.writeText(p.name);
+          copyBtn.textContent = "Copiado ✓";
+          setTimeout(()=>copyBtn.textContent="Copiar nombre", 1200);
+        }catch{
+          alert("No pude copiar. Selecciona el texto manualmente.");
+        }
+      };
+
+      backdrop.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(){
+      backdrop.style.display = "none";
+      document.body.style.overflow = "";
+    }
+    closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e)=>{
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e)=>{
+      if (e.key === "Escape" && backdrop.style.display === "flex") closeModal();
+    });
+
+    function applyFilters(){
+      const text = (q.value || "").toLowerCase().trim();
+      const t = tipo.value;
+      const c = color.value;
+      const d = diseno.value;
+
+      const filtered = PRODUCTS.filter(p=>{
+        const hayText = !text || [
+          p.name, p.type, p.color, p.design, p.composition, p.description, p.id
+        ].join(" ").toLowerCase().includes(text);
+
+        const okType = !t || p.type === t;
+        const okColor = !c || p.color === c;
+        const okDesign = !d || p.design === d;
+
+        return hayText && okType && okColor && okDesign;
+      });
+
+      render(filtered);
+    }
+
+    // Fill dropdowns with unique colors/designs
+    fillSelect(color, unique(PRODUCTS.map(p=>p.color).filter(Boolean)));
+    fillSelect(diseno, unique(PRODUCTS.map(p=>p.design).filter(Boolean)));
+
+    // Event listeners
+    [q, tipo, color, diseno].forEach(el=>el.addEventListener("input", applyFilters));
+    [tipo, color, diseno].forEach(el=>el.addEventListener("change", applyFilters));
+
+    // Initial render
+    render(PRODUCTS);
+  </script>
+</body>
+</html>
